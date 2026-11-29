@@ -356,7 +356,7 @@ export function SiteContact() {
                   title="Oge Atelier Lekki Lagos map"
                   src="https://www.openstreetmap.org/export/embed.html?bbox=3.445%2C6.425%2C3.495%2C6.460&layer=mapnik"
                   loading="lazy"
-                  className="h-44 w-full border-0 grayscale contrast-90 opacity-90"
+                  className="h-44 w-full border-0 invert-[0.92] hue-rotate-180 grayscale contrast-90 opacity-85"
                 />
               </div>
             </aside>

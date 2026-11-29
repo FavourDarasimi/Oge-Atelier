@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #F6F2E8;
-  --paper-deep: #E6DFCF;
-  --ink: #181A17;
-  --ink-muted: color-mix(in srgb, var(--ink) 62%, var(--paper));
-  --accent: #C0785A;
-  --accent-text: #8A4A31;
-  --forest: #1F3D33;
-  --hairline: color-mix(in srgb, var(--ink) 14%, transparent);
+  color-scheme: dark;
+  --paper: #000000;
+  --paper-deep: #0B0B0B;
+  --ink: #F4EFE6;
+  --ink-muted: color-mix(in srgb, var(--ink) 68%, var(--paper));
+  --accent: #C98568;
+  --accent-text: #DC9B7E;
+  --forest: #74A892;
+  --hairline: color-mix(in srgb, var(--ink) 16%, transparent);
   --wa: #25D366;
 }
 
