@@ -73,8 +73,10 @@ export function SiteNav() {
     <>
       <div className="sticky top-0 z-40">
         <header
-          className={`transition-colors duration-300 ${
-            scrolled ? "border-b border-hairline bg-paper" : "border-b border-transparent bg-transparent"
+          className={`backdrop-blur-md transition-all duration-300 ${
+            scrolled
+              ? "border-b border-hairline bg-paper/65 backdrop-blur-xl"
+              : "border-b border-white/[0.06] bg-paper/30"
           }`}
         >
           <div className="flex h-16 items-center justify-between px-5 md:h-20 md:px-10">

@@ -5,35 +5,13 @@
  * ease: [0.22, 1, 0.36, 1] (quintic-out editorial settle — calm, never bouncy)
  */
 
-import {
-  MotionConfig,
-  motion,
-  useScroll,
-  useSpring,
-} from "motion/react";
+import { MotionConfig, motion } from "motion/react";
 import type { ReactNode } from "react";
 
 export const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function MotionProvider({ children }: { children: ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
-}
-
-export function ScrollProgressBar() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
-  return (
-    <motion.div
-      aria-hidden="true"
-      style={{ scaleX, transformOrigin: "left" }}
-      className="fixed inset-x-0 top-0 z-50 h-[2px] bg-accent pointer-events-none"
-    />
-  );
 }
 
 export function Reveal({
