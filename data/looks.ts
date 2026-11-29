@@ -28,7 +28,7 @@ export const LOOKS: Look[] = [
       ["Cream", "#F6F2E8"],
     ],
     turnaround: "3–4 weeks",
-    price: "From ₦—",
+    price: "From ₦145,000",
   },
   {
     name: "Ivory pearl-back bridal gown",
@@ -44,7 +44,7 @@ export const LOOKS: Look[] = [
       ["Ivory", "#F6F2E8"],
     ],
     turnaround: "6–8 weeks",
-    price: "From ₦—",
+    price: "From ₦750,000",
   },
   {
     name: "Kids' Ankara pair",
@@ -60,7 +60,7 @@ export const LOOKS: Look[] = [
       ["Green", "#1F3D33"],
     ],
     turnaround: "Ships in 3 working days",
-    price: "From ₦—",
+    price: "From ₦55,000",
   },
   {
     name: "Forest kaftan set",
@@ -76,7 +76,7 @@ export const LOOKS: Look[] = [
       ["Ivory", "#F6F2E8"],
     ],
     turnaround: "3–4 weeks",
-    price: "From ₦—",
+    price: "From ₦185,000",
   },
   {
     name: "Cream Aso Oke with Gele",
@@ -92,7 +92,7 @@ export const LOOKS: Look[] = [
       ["Rust", "#B4643F"],
     ],
     turnaround: "3–4 weeks",
-    price: "From ₦—",
+    price: "From ₦280,000",
   },
   {
     name: "Black three-piece suit",
@@ -108,7 +108,7 @@ export const LOOKS: Look[] = [
       ["White", "#F6F2E8"],
     ],
     turnaround: "3–4 weeks",
-    price: "From ₦—",
+    price: "From ₦320,000",
   },
   {
     name: "Forest corset gown",
@@ -124,7 +124,7 @@ export const LOOKS: Look[] = [
       ["Ivory", "#F6F2E8"],
     ],
     turnaround: "3–4 weeks",
-    price: "From ₦—",
+    price: "From ₦240,000",
   },
   {
     name: "Girls' cream dress with clay sash",
@@ -140,7 +140,7 @@ export const LOOKS: Look[] = [
       ["Clay", "#B4643F"],
     ],
     turnaround: "Ships in 3 working days",
-    price: "From ₦—",
+    price: "From ₦65,000",
   },
   {
     name: "Emerald cape gown",
@@ -156,7 +156,7 @@ export const LOOKS: Look[] = [
       ["Ivory", "#F6F2E8"],
     ],
     turnaround: "3–4 weeks",
-    price: "From ₦—",
+    price: "From ₦260,000",
   },
   {
     name: "Ivory kaftan with embroidery",
@@ -172,6 +172,6 @@ export const LOOKS: Look[] = [
       ["Gold", "#C0785A"],
     ],
     turnaround: "3–4 weeks",
-    price: "From ₦—",
+    price: "From ₦210,000",
   },
 ];

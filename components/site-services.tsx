@@ -23,7 +23,7 @@ const FEATURES = [
     body: "Cut for one body — we draft your pattern from scratch, source or work with your fabric, and fit in the Lekki atelier until the line is yours.",
     src: "/services/bespoke.jpeg",
     alt: "Tailor's hands pinning a calico toile on a dress form in the atelier",
-    price: "From ₦—",
+    price: "From ₦180,000",
     timeline: "2–4 weeks",
     fittings: "Included",
     ctaLabel: "Start a bespoke order",
@@ -36,7 +36,7 @@ const FEATURES = [
     body: "Traditional Aso Oke, reception looks, and white wedding gowns — hand-beaded and fitted with you right through to the final week.",
     src: "/services/bridal.jpeg",
     alt: "Beaded wedding gown and veil hanging on a rail in a sunlit atelier",
-    price: "From ₦—",
+    price: "From ₦650,000",
     timeline: "6–8 weeks",
     fittings: "Through final week",
     ctaLabel: "Discuss bridal attire",
@@ -51,7 +51,7 @@ const COMPACT_SERVICES = [
     name: "Ready-to-Wear",
     description:
       "Small-run capsule pieces cut in Lagos, finished and ready to ship in 3 working days.",
-    rate: "From ₦—",
+    rate: "From ₦95,000",
     cta: "Ask on WhatsApp",
     message:
       "Hello Oge Atelier, I'd like to see what is available in Ready-to-Wear.",
@@ -61,7 +61,7 @@ const COMPACT_SERVICES = [
     name: "Aso Ebi group orders",
     description:
       "Coordinated fabric sourcing and tailored fits for families, bridal trains, and milestone celebrations.",
-    rate: "Group rates",
+    rate: "From ₦85,000 / head",
     cta: "Ask about your event",
     message:
       "Hello Oge Atelier, I'd like to enquire about an Aso Ebi group order for an upcoming event.",
@@ -71,7 +71,7 @@ const COMPACT_SERVICES = [
     name: "Corporate & uniform wear",
     description:
       "Sharp, breathable tailoring for teams, hospitality hosts, and executive wardrobes.",
-    rate: "From ₦—",
+    rate: "From ₦120,000",
     cta: "Ask on WhatsApp",
     message:
       "Hello Oge Atelier, I'd like to enquire about corporate or uniform tailoring.",
