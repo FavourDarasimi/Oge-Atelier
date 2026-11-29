@@ -1,27 +1,45 @@
-/* Hallmark · component: process — numbered step sequence, left-margin Clay numerals with hairline connector · editorial · tokens: Oge Atelier
- * four steps kill the "will it fit me?" objection: style → measurements → deposit → delivery
- * label follows the services pattern (unnumbered, tracked small caps + hairline rule)
- * a11y: ordered list semantics; numerals are decorative (list position conveys order); connector hidden from AT
+/* Hallmark · component: process — asymmetric editorial step sequence + atelier terms card ("How it works.") · editorial · tokens: Oge Atelier
+ * left column holds a Sand summary card (deposit, timeline, fittings, delivery + WhatsApp CTA); right column holds the 4 hairline-ruled steps
+ * a11y: ordered list semantics, >=44px CTA target, tabular numerals
  */
+
+import { HugeiconsIcon } from "@hugeicons/react";
+import { WhatsappIcon } from "@hugeicons/core-free-icons";
+import { waLink } from "@/lib/whatsapp";
 
 const STEPS = [
   {
+    tag: "Step 01 · Consultation",
     title: "Choose a style",
-    body: "Pick a look from the collections or bring your own reference. We agree on fabric, cut and budget before anything is cut.",
+    body: "Pick a look from the collections or bring your own reference. We agree on fabric, cut, and a fixed quote before anything is cut.",
   },
   {
+    tag: "Step 02 · Sizing",
     title: "Send your measurements",
-    body: "Visit the atelier in Lekki for a fitting, or send a current measurement chart. We confirm every number before drafting.",
+    body: "Visit the atelier in Lekki for a fitting, or send a current measurement chart. We confirm every number before drafting your pattern.",
   },
   {
+    tag: "Step 03 · Booking",
     title: "Pay the 50% deposit",
     body: "We start once the 50% deposit is paid — the balance on delivery. Your slot in the workroom is booked at payment.",
   },
   {
+    tag: "Step 04 · Handover",
     title: "Delivery or collection",
-    body: "Delivery in Lagos and nationwide shipping, or collect from the studio. Fittings are included along the way.",
+    body: "Delivery in Lagos and tracked nationwide or international shipping, or collect from the studio. Fittings are included along the way.",
   },
 ];
+
+const TERMS = [
+  { label: "Deposit", value: "50% to begin · 50% on delivery" },
+  { label: "Bespoke lead time", value: "2–4 weeks (6–8 for bridal)" },
+  { label: "Fittings", value: "Included · Alterations at handover" },
+  { label: "Shipping", value: "Lagos, nationwide & worldwide" },
+];
+
+const START_ORDER_URL = waLink(
+  "Hello Oge Atelier, I'd like to start a custom order.",
+);
 
 export function SiteProcess() {
   return (
@@ -34,33 +52,87 @@ export function SiteProcess() {
           <span aria-hidden="true" className="h-px flex-1 bg-hairline" />
         </div>
 
-        <div className="pb-20 pt-12 md:pb-28 md:pt-16">
-          <ol className="relative mx-auto max-w-[980px]">
-            <span
-              aria-hidden="true"
-              className="absolute bottom-8 left-[12px] top-8 hidden w-px bg-hairline sm:block"
-            />
-            {STEPS.map((step, index) => (
-              <li
-                key={step.title}
-                className="grid gap-2 py-8 first:pt-0 last:pb-0 sm:grid-cols-12 sm:items-baseline sm:gap-6"
-              >
-                <span className="font-display text-xl tabular-nums text-accent-text sm:col-span-1">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="font-display text-2xl text-ink sm:col-span-4 md:text-[1.75rem]">
-                  {step.title}
-                </h3>
-                <p className="max-w-[56ch] text-[15px] leading-relaxed text-ink-muted sm:col-span-7">
-                  {step.body}
-                </p>
-              </li>
-            ))}
-          </ol>
+        <div className="mx-auto max-w-[1160px] pb-20 pt-10 md:pb-28 md:pt-14">
+          {/* Editorial lead */}
+          <div className="grid gap-4 md:grid-cols-12 md:items-end">
+            <h2 className="font-display text-[clamp(2rem,4vw,3.125rem)] leading-[1.06] text-ink md:col-span-7">
+              From first sketch to final fitting.
+            </h2>
+            <p className="max-w-[44ch] text-[15px] leading-relaxed text-ink-muted md:col-span-5 md:justify-self-end">
+              Four clear steps from Lagos to wherever you are — with fittings
+              and alterations built into every commission.
+            </p>
+          </div>
 
-          <p className="mx-auto mt-10 max-w-[980px] border-t border-hairline pt-6 text-center text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-            Fittings included · Alterations at handover
-          </p>
+          {/* Asymmetric 12-col body: Terms card left, 4 steps right */}
+          <div className="mt-12 grid items-start gap-10 md:mt-16 md:grid-cols-12 md:gap-14">
+            <aside className="rounded-xl bg-paper-deep p-6 md:col-span-5 md:p-8">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-accent-text">
+                Atelier terms
+              </p>
+              <h3 className="mt-3 font-display text-2xl leading-snug text-ink md:text-[1.75rem]">
+                No guesswork on fit or price.
+              </h3>
+
+              <dl className="mt-6 divide-y divide-hairline border-t border-hairline">
+                {TERMS.map((item) => (
+                  <div
+                    key={item.label}
+                    className="flex items-baseline justify-between gap-4 py-3.5"
+                  >
+                    <dt className="text-[11px] uppercase tracking-[0.16em] text-ink-muted">
+                      {item.label}
+                    </dt>
+                    <dd className="text-right text-sm tabular-nums text-ink">
+                      {item.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-7">
+                <a
+                  href={START_ORDER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 bg-ink px-6 text-[11px] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-forest active:translate-y-px"
+                >
+                  <HugeiconsIcon
+                    icon={WhatsappIcon}
+                    size={18}
+                    strokeWidth={1.8}
+                    className="text-wa"
+                  />
+                  <span>Start your order</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </aside>
+
+            <ol className="divide-y divide-hairline border-y border-hairline md:col-span-7">
+              {STEPS.map((step, index) => (
+                <li
+                  key={step.title}
+                  className="grid gap-3 py-7 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                >
+                  <span className="font-display text-2xl tabular-nums text-accent-text sm:col-span-2">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="sm:col-span-10">
+                    <p className="text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+                      {step.tag}
+                    </p>
+                    <h3 className="mt-1.5 font-display text-2xl text-ink md:text-[1.75rem]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2.5 max-w-[54ch] text-[15px] leading-relaxed text-ink-muted">
+                      {step.body}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>
