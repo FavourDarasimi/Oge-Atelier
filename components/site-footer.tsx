@@ -8,6 +8,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Reveal } from "@/components/motion-primitives";
 
 const IG_TILES = [
   {
@@ -77,20 +78,21 @@ export function SiteFooter() {
           </div>
 
           <div className="mt-4 grid grid-cols-3 gap-3 md:grid-cols-6 md:gap-4">
-            {IG_TILES.map((tile) => (
-              <Link
-                key={tile.src}
-                href="/lookbook"
-                className="group relative aspect-[3/4] overflow-hidden rounded-lg bg-paper"
-              >
-                <Image
-                  src={tile.src}
-                  alt={tile.alt}
-                  fill
-                  sizes="(min-width: 768px) 16vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                />
-              </Link>
+            {IG_TILES.map((tile, index) => (
+              <Reveal key={tile.src} delay={index * 0.05} y={16}>
+                <Link
+                  href="/lookbook"
+                  className="group relative block aspect-[3/4] overflow-hidden rounded-lg border border-hairline bg-paper transition-colors duration-500 hover:border-accent/50"
+                >
+                  <Image
+                    src={tile.src}
+                    alt={tile.alt}
+                    fill
+                    sizes="(min-width: 768px) 16vw, 33vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>

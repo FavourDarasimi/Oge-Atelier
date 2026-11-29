@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import {
+  MotionProvider,
+  ScrollProgressBar,
+} from "@/components/motion-primitives";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -28,9 +32,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fraunces.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <SiteNav />
-        {children}
-        <SiteFooter />
+        <MotionProvider>
+          <ScrollProgressBar />
+          <SiteNav />
+          {children}
+          <SiteFooter />
+        </MotionProvider>
       </body>
     </html>
   );

@@ -1,9 +1,16 @@
+"use client";
+
 /* Hallmark · component: about — split editorial diptych + staggered atelier workshop photos · editorial · tokens: Oge Atelier
- * portrait + two-paragraph founder story + sign-off + staggered workshop diptych + Lekki appointment link
+ * portrait + two-paragraph founder story + sign-off + staggered workshop diptych with curtain image reveals
  * a11y: semantic section & heading hierarchy, >=44px link target, lazy-loaded below-fold images
  */
 
 import Image from "next/image";
+import {
+  ImageCurtain,
+  Reveal,
+  SectionRule,
+} from "@/components/motion-primitives";
 import { waLink } from "@/lib/whatsapp";
 
 const APPOINTMENT_URL = waLink(
@@ -18,33 +25,30 @@ export function SiteAbout() {
       className="bg-paper-deep"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-        <div className="flex items-center gap-4 pt-20 md:pt-28">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-ink">
-            The designer.
-          </p>
-          <span aria-hidden="true" className="h-px flex-1 bg-hairline" />
-        </div>
+        <SectionRule label="The designer." />
 
         <div className="pb-20 pt-12 md:pb-28 md:pt-16">
           <div className="mx-auto grid max-w-[1160px] items-start gap-10 md:grid-cols-12 md:gap-14">
             {/* Portrait column */}
-            <figure className="md:col-span-5">
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-paper">
-                <Image
-                  src="/services/bespoke.jpeg"
-                  alt="Hands pinning a calico toile on a dress form inside the Oge Atelier workroom in Lagos"
-                  fill
-                  sizes="(min-width: 768px) 40vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="mt-3 text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                Inside the Lekki workroom · Calico fitting
-              </figcaption>
-            </figure>
+            <ImageCurtain className="md:col-span-5">
+              <figure>
+                <div className="group relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-hairline bg-paper">
+                  <Image
+                    src="/services/bespoke.jpeg"
+                    alt="Hands pinning a calico toile on a dress form inside the Oge Atelier workroom in Lagos"
+                    fill
+                    sizes="(min-width: 768px) 40vw, 100vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <figcaption className="mt-3 text-[11px] uppercase tracking-[0.16em] text-ink-muted">
+                  Inside the Lekki workroom · Calico fitting
+                </figcaption>
+              </figure>
+            </ImageCurtain>
 
             {/* Editorial story column */}
-            <div className="md:col-span-7 md:pt-4">
+            <Reveal delay={0.1} className="md:col-span-7 md:pt-4">
               <p className="text-[11px] uppercase tracking-[0.18em] text-accent-text">
                 Oge Atelier · Lagos
               </p>
@@ -82,44 +86,53 @@ export function SiteAbout() {
                     href={APPOINTMENT_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-forest underline decoration-forest/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+                    className="group inline-flex min-h-[44px] items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-forest underline decoration-forest/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
                   >
-                    Book a studio visit
-                    <span aria-hidden="true">↗</span>
+                    <span>Book a studio visit</span>
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    >
+                      ↗
+                    </span>
                   </a>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
 
           {/* Staggered atelier workshop diptych */}
           <div className="mx-auto mt-14 grid max-w-[1160px] items-start gap-8 md:mt-20 md:grid-cols-12 md:gap-10">
-            <figure className="md:col-span-5 md:col-start-2">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-paper">
-                <Image
-                  src="/services/bridal.jpeg"
-                  alt="Beaded bridal gown and veil hanging on a rail in the sunlit Lagos studio"
-                  fill
-                  sizes="(min-width: 768px) 38vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            </figure>
+            <ImageCurtain className="md:col-span-5 md:col-start-2">
+              <figure>
+                <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-hairline bg-paper">
+                  <Image
+                    src="/services/bridal.jpeg"
+                    alt="Beaded bridal gown and veil hanging on a rail in the sunlit Lagos studio"
+                    fill
+                    sizes="(min-width: 768px) 38vw, 100vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+              </figure>
+            </ImageCurtain>
 
-            <figure className="md:col-span-4 md:mt-14">
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-paper">
-                <Image
-                  src="/collections/aso-oke.jpeg"
-                  alt="Hand-woven Aso Oke fabric prepared for bespoke tailoring"
-                  fill
-                  sizes="(min-width: 768px) 30vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="mt-3 text-[11px] uppercase tracking-[0.16em] text-ink-muted">
-                Hand-woven Aso Oke &amp; beadwork
-              </figcaption>
-            </figure>
+            <ImageCurtain delay={0.12} className="md:col-span-4 md:mt-14">
+              <figure>
+                <div className="group relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-hairline bg-paper">
+                  <Image
+                    src="/collections/aso-oke.jpeg"
+                    alt="Hand-woven Aso Oke fabric prepared for bespoke tailoring"
+                    fill
+                    sizes="(min-width: 768px) 30vw, 100vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                <figcaption className="mt-3 text-[11px] uppercase tracking-[0.16em] text-ink-muted">
+                  Hand-woven Aso Oke &amp; beadwork
+                </figcaption>
+              </figure>
+            </ImageCurtain>
           </div>
         </div>
       </div>

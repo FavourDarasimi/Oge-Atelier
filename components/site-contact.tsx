@@ -8,6 +8,7 @@
 import { useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { WhatsappIcon } from "@hugeicons/core-free-icons";
+import { Reveal, SectionRule } from "@/components/motion-primitives";
 import { waLink } from "@/lib/whatsapp";
 
 const OUTFIT_TYPES = [
@@ -63,16 +64,11 @@ export function SiteContact() {
   return (
     <section id="contact" aria-label="Contact and booking">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-        <div className="flex items-center gap-4 pt-20 md:pt-28">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-ink">
-            Contact &amp; booking.
-          </p>
-          <span aria-hidden="true" className="h-px flex-1 bg-hairline" />
-        </div>
+        <SectionRule label="Contact & booking." />
 
         <div className="mx-auto max-w-[1160px] pb-20 pt-10 md:pb-28 md:pt-14">
           {/* Editorial lead */}
-          <div className="grid gap-4 md:grid-cols-12 md:items-end">
+          <Reveal className="grid gap-4 md:grid-cols-12 md:items-end">
             <h2 className="font-display text-[clamp(2rem,4vw,3.125rem)] leading-[1.06] text-ink md:col-span-7">
               Book a fitting or start a custom brief.
             </h2>
@@ -80,13 +76,14 @@ export function SiteContact() {
               Share your event date and what you have in mind — we reply within
               24 hours, and usually much faster on WhatsApp.
             </p>
-          </div>
+          </Reveal>
 
           {/* Split layout: Form left (7 cols), Studio card + map right (5 cols) */}
           <div className="mt-12 grid items-start gap-12 md:mt-16 md:grid-cols-12 md:gap-14">
+            <Reveal className="md:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="space-y-6 md:col-span-7"
+              className="space-y-6"
             >
               <div className="grid gap-6 sm:grid-cols-2">
                 <div>
@@ -278,9 +275,11 @@ export function SiteContact() {
                 </a>
               </div>
             </form>
+            </Reveal>
 
             {/* Studio card + deferred grayscale map */}
-            <aside className="rounded-xl bg-paper-deep p-6 md:col-span-5 md:p-8">
+            <Reveal delay={0.12} className="md:col-span-5">
+            <aside className="rounded-xl border border-hairline bg-paper-deep p-6 md:p-8">
               <p className="text-[11px] uppercase tracking-[0.18em] text-accent-text">
                 The studio
               </p>
@@ -360,6 +359,7 @@ export function SiteContact() {
                 />
               </div>
             </aside>
+            </Reveal>
           </div>
         </div>
       </div>

@@ -1,11 +1,18 @@
+"use client";
+
 /* Hallmark · component: services — alternating editorial feature pairs + compact hairline-ruled rows ("What we make.") · editorial · tokens: Oge Atelier
- * two flagship commissions (bespoke, bridal) alternate photo/text; three compact rows (RTW, Aso Ebi, corporate) sit on a Sand inset
+ * two flagship commissions (bespoke, bridal) alternate photo/text with curtain image reveals; three compact rows sit on a Sand inset
  * a11y: >=44px link targets, semantic headings & lists, lazy-loaded below-fold photography
  */
 
 import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { WhatsappIcon } from "@hugeicons/core-free-icons";
+import {
+  ImageCurtain,
+  Reveal,
+  SectionRule,
+} from "@/components/motion-primitives";
 import { waLink } from "@/lib/whatsapp";
 
 const FEATURES = [
@@ -75,16 +82,11 @@ export function SiteServices() {
   return (
     <section id="services" aria-label="Services">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-        <div className="flex items-center gap-4 pt-20 md:pt-28">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-ink">
-            What we make.
-          </p>
-          <span aria-hidden="true" className="h-px flex-1 bg-hairline" />
-        </div>
+        <SectionRule label="What we make." />
 
         <div className="mx-auto max-w-[1160px] pb-20 pt-10 md:pb-28 md:pt-14">
           {/* Editorial lead */}
-          <div className="grid gap-4 md:grid-cols-12 md:items-end">
+          <Reveal className="grid gap-4 md:grid-cols-12 md:items-end">
             <h2 className="font-display text-[clamp(2rem,4vw,3.125rem)] leading-[1.06] text-ink md:col-span-7">
               Tailored for the room you are walking into.
             </h2>
@@ -92,7 +94,7 @@ export function SiteServices() {
               Every commission is cut in Lagos — from single bespoke pieces to
               bridal trousseaus and coordinated family Aso Ebi.
             </p>
-          </div>
+          </Reveal>
 
           {/* Two alternating flagship editorial blocks */}
           <div className="mt-12 space-y-16 md:mt-16 md:space-y-24">
@@ -103,23 +105,24 @@ export function SiteServices() {
                   key={feature.name}
                   className="grid items-center gap-8 md:grid-cols-12 md:gap-14"
                 >
-                  <div
+                  <ImageCurtain
                     className={`md:col-span-6 ${
                       isReversed ? "md:order-2" : ""
                     }`}
                   >
-                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-paper-deep">
+                    <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-hairline bg-paper-deep">
                       <Image
                         src={feature.src}
                         alt={feature.alt}
                         fill
                         sizes="(min-width: 768px) 48vw, 100vw"
-                        className="object-cover"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                       />
                     </div>
-                  </div>
+                  </ImageCurtain>
 
-                  <div
+                  <Reveal
+                    delay={0.1}
                     className={`md:col-span-6 ${
                       isReversed ? "md:order-1" : ""
                     }`}
@@ -167,7 +170,7 @@ export function SiteServices() {
                         href={waLink(feature.message)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[48px] items-center gap-2.5 bg-ink px-6 text-[11px] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-forest active:translate-y-px"
+                        className="group inline-flex min-h-[48px] items-center gap-2.5 bg-ink px-6 text-[11px] uppercase tracking-[0.16em] text-paper transition-colors hover:bg-forest active:translate-y-px"
                       >
                         <HugeiconsIcon
                           icon={WhatsappIcon}
@@ -176,17 +179,22 @@ export function SiteServices() {
                           className="text-wa"
                         />
                         <span>{feature.ctaLabel}</span>
-                        <span aria-hidden="true">→</span>
+                        <span
+                          aria-hidden="true"
+                          className="transition-transform duration-300 group-hover:translate-x-1"
+                        >
+                          →
+                        </span>
                       </a>
                     </div>
-                  </div>
+                  </Reveal>
                 </article>
               );
             })}
           </div>
 
-          {/* Three compact hairline-ruled rows on Sand */}
-          <div className="mt-16 rounded-xl bg-paper-deep px-6 py-8 md:mt-24 md:px-10 md:py-10">
+          {/* Three compact hairline-ruled rows */}
+          <Reveal className="mt-16 rounded-xl border border-hairline bg-paper-deep px-6 py-8 md:mt-24 md:px-10 md:py-10">
             <div className="flex items-center justify-between gap-4 pb-6">
               <p className="text-[11px] uppercase tracking-[0.18em] text-ink">
                 Also from the workroom
@@ -197,43 +205,51 @@ export function SiteServices() {
             </div>
 
             <ul className="divide-y divide-hairline border-t border-hairline">
-              {COMPACT_SERVICES.map((item) => (
-                <li
-                  key={item.name}
-                  className="grid gap-3 py-6 md:grid-cols-12 md:items-center md:gap-6"
-                >
-                  <div className="flex items-baseline gap-3 md:col-span-3">
-                    <span className="font-display text-sm tabular-nums text-accent-text">
-                      {item.number}
-                    </span>
-                    <h3 className="text-[12px] font-medium uppercase tracking-[0.16em] text-ink">
-                      {item.name}
-                    </h3>
-                  </div>
+              {COMPACT_SERVICES.map((item, index) => (
+                <li key={item.name}>
+                  <Reveal
+                    delay={index * 0.07}
+                    y={14}
+                    className="grid gap-3 py-6 transition-colors duration-300 hover:bg-ink/[0.02] md:grid-cols-12 md:items-center md:gap-6 md:px-2"
+                  >
+                    <div className="flex items-baseline gap-3 md:col-span-3">
+                      <span className="font-display text-sm tabular-nums text-accent-text">
+                        {item.number}
+                      </span>
+                      <h3 className="text-[12px] font-medium uppercase tracking-[0.16em] text-ink">
+                        {item.name}
+                      </h3>
+                    </div>
 
-                  <p className="text-[14px] leading-relaxed text-ink-muted md:col-span-5">
-                    {item.description}
-                  </p>
+                    <p className="text-[14px] leading-relaxed text-ink-muted md:col-span-5">
+                      {item.description}
+                    </p>
 
-                  <p className="text-sm tabular-nums text-ink md:col-span-2 md:text-right">
-                    {item.rate}
-                  </p>
+                    <p className="text-sm tabular-nums text-ink md:col-span-2 md:text-right">
+                      {item.rate}
+                    </p>
 
-                  <div className="md:col-span-2 md:text-right">
-                    <a
-                      href={waLink(item.message)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-forest underline decoration-forest/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
-                    >
-                      <span>{item.cta}</span>
-                      <span aria-hidden="true">→</span>
-                    </a>
-                  </div>
+                    <div className="md:col-span-2 md:text-right">
+                      <a
+                        href={waLink(item.message)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex min-h-[44px] items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-forest underline decoration-forest/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+                      >
+                        <span>{item.cta}</span>
+                        <span
+                          aria-hidden="true"
+                          className="transition-transform duration-300 group-hover:translate-x-1"
+                        >
+                          →
+                        </span>
+                      </a>
+                    </div>
+                  </Reveal>
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
